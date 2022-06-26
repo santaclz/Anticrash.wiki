@@ -23,3 +23,10 @@
    * Če računalnik zmore, priporočena izbira "Epic" namesto "Low"
 9. Pomik v imenik vozlisce prenesene kode z Githuba: `cd <pot-do-imenika-Anticrash>/vozlisce`
 10. Zagon naše rešitve (ko je konzola v virtualnem okolju carla_environment): `python3 vozlisce.py`
+
+## Uporabne informacije
+- Ob prvotnem zagonu vozlišča se bodo prenesli modeli, uporabljeni za zaznavanje
+- Ko je vklopljena avtonomna vožnja, je ročno krmiljenje vozila onemogočeno
+- Tipke za izklop je včasih potrebno pritisniti za malenkost dlje kot navaden klik, da so registrirane (zaradi obremenjenosti)
+- Tipka za vkop / izklop avtonomne vožnje je extremno reaktivna, če ni vklopljeno nobeno zaznavanje, kar pomeni da se lahko več krat aktivira že ob hitrem enojnem kliku (zaradi tega v zgornjem levem kotu program prikazuje stanje trenutno vklopljenih stvari)
+- Vsa proizvodnja in testiranje je bilo izvedeno  ***samo*** v okolju Linux
