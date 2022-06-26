@@ -91,7 +91,7 @@
    Iz seznama luči z njihovimi stanji si po neki logiki odločanja izberemo semafor, katerega označimo kot "glavni semafor", kar pomeni, da se bo logika avtonomne vožnje sklicovala po njegovem stanju
 
 ### get_trafficLights
-   Funkcija kliče vse druge funkcije, iz originalne slike kot vhod vrne končen seznam vseh semaforjev, njihovih stanj ter izbran glavni semafor
+   Funkcija kliče vse druge funkcije, iz originalne slike kot vhod vrne končen seznam vseh semaforjev, njihovih stanj ter izbran glavni semafor.
 
 
 
