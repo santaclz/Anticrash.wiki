@@ -1,6 +1,6 @@
 **Za lažje razumevanje priporočen pregled izvorne kode! Tam so tudi vidni NAČINI UPORABE**
 
-# Dokumentacija izvedenih lastnosti
+# Dokumentacija izvedenih lastnosti (Datoteke, ki so uporabljene pri končnem izdelku)
 
 
 
@@ -77,3 +77,23 @@ Iz seznama luči z njihovimi stanji si po neki logiki odločanja izberemo semafo
 
 ### get_trafficLights
 Funkcija kliče vse druge funkcije, iz originalne slike kot vhod vrne končen seznam vseh semaforjev, njihovih stanj ter izbran glavni semafor
+
+
+
+
+# Pregled preostalih datotek, vključenih v Anticrash repository
+* simple_controls.py - Program, kjer je bilo originalno razvito upravljanje avtomobila s tipkovnico.
+* requirements.txt - seznam zahtevanih Python modulov, ki jih je potrebno namestiti v virtualno okolje za pravilno delovanje projekta
+* project.zip - pakirana verzija projekta z primeri slik delovanja
+* prepare_server.py - skripta ki optimizira delovanje serverja, predenj je to bilo vgrajeno v vozlisce.
+* node.py - prva verzija vozlisca, ki ni delovala
+* object_detection.py - zaznavane vozil, samostojno
+* manual_control.py - primer priloženega carla programa, ki ima implementirano ogromno stvari
+* main.py - prvo testiranje pridobivanja slike iz simulatorja
+* lane_detection.py - zaznavanje vozišča / pasov, samostojno
+* init_script.py - skirpta za pripravo strežnika, predenj je nastalo vozlišče
+* drivable_detect.py - nadgradnja lane_detection.py
+* carlatest.py - osnoven program za delovanje simulatorja carla.
+* vozlosce/ - mapa, ki vsebuje trenutno "release" verzijo produkta
+* trafficLight/detect_trafficLights_standalone.py - zaznavanje semaforjev, samostojno
+* projektne_vaje/ - kratek demo dela projekta za zahtevano vajo predmeta URG
