@@ -1,1 +1,1 @@
-1. Prenos kode z Github strani ``
+1. Prenos kode z Github strani `git clone https://github.com/santaclz/Anticrash.git`
