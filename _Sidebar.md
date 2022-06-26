@@ -1,4 +1,4 @@
-* [Predstavitev](https://github.com/santaclz/Anticrash/wiki)
+* [Uvod](https://github.com/santaclz/Anticrash/wiki/Uvod)
 * [Projektne specifikacije](https://github.com/santaclz/Anticrash/wiki/Projektne-specifikacije)
 * [Navodila za namestitev in prijavo v sistem](https://github.com/santaclz/Anticrash/wiki/Navodila-za-namestitev-in-prijavo-v-sistem)
 * [Ključni primeri uporabe](https://github.com/santaclz/Anticrash/wiki/Klju%C4%8Dni-primeri-uporabe)
