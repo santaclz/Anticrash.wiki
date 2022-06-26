@@ -56,8 +56,23 @@ Iz slike funkcija zazna vozno površino ter to vrne v formatu numpy.transpose
 ### detect_lane_position (trenutno še impementirano direktno v vozlišču)
 Funkcija iz trenutnega stanja zazna, ali je potrebno zaviti levo / desno za ohranjanje vozila v pasu, ter to informacijo vrne
 
+
+
+
 ## detect_vehicles
 
+
+### find_items
+Iz vseh prepoznanih objektov sortira samo vozila, ki pridejo v poštev za simulator.
+
+### get_vehicles
+Funkcija pokliče vse druge funkcije, trenutno find_items
+
+### get_distance_ahead (planirano)
+Vrne razdaljo avtomobila pred nami
+
+### check_vehicle_ahead (planirano)
+Preveri, ali je katero izmed zaznanih vozil dejansko pred nami, v primeru da je, kliče get_distance_ahead
 
 
 
