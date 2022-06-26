@@ -1,4 +1,4 @@
-**Za lažje razumevanje priporočen pregled izvorne kode!**
+**Za lažje razumevanje priporočen pregled izvorne kode! Tam so tudi vidni NAČINI UPORABE**
 
 # Dokumentacija izvedenih lastnosti
 
@@ -34,13 +34,13 @@ Sinhrono pridobivanje slike iz kamere simulatorja
 #### render_detected
 Izris zaznanih semaforjev ter vozil na sliki
 #### render_text
-Izpis besedila na zaslon
+Izpis besedila na zaslon na poljubnem mestu (x,y)
 #### render_gui
 Izris in izpis uporabniškega vmesnika, da je uporabniku znano trenutno stanje spremenljivk
 #### render
 Obdelava slike (klic eksternih funkcij za zaznavanje semaforjev, cestišča ter vozil) ter klicanje pod-funkcij za izris specifičnih reči.
 #### game_loop
-glavna zanka, preko katere se za vsak "frame" oz. moment simulacije kličejo 
+glavna zanka, preko katere se za vsak "frame" oz. moment simulacije kličejo zgoraj ostale funkcije razreda.
 
 ### main
 Vstopna funkcija, preko katere se požene celoten program
@@ -50,8 +50,11 @@ Vstopna funkcija, preko katere se požene celoten program
 
 ## detect_drivable
 
+### detect_drivable_area
+Iz slike funkcija zazna vozno površino ter to vrne v formatu numpy.transpose
 
-
+### detect_lane_position (trenutno še impementirano direktno v vozlišču)
+Funkcija iz trenutnega stanja zazna, ali je potrebno zaviti levo / desno za ohranjanje vozila v pasu, ter to informacijo vrne
 
 ## detect_vehicles
 
@@ -59,3 +62,18 @@ Vstopna funkcija, preko katere se požene celoten program
 
 
 ## detect_trafficLights
+
+### detectDominantLight
+Na vhodni sliki (obrez semaforja) se naredi histogram, funkcija pa na podlagi tega vrne zaznano barvo semaforja v obliki RGB
+
+### extractTrafficLights
+Iz seznama razpoznanih objektov prednaučenega modela izvlečemo samo semaforje ter jih shranimo v bolj človeku prijazen format za nadalnjo obdelavo.
+
+### getTrafficLightStates
+Za vsak zaznan semafor iz originalne slike izrežemo samo tisti del, na katerem je ta semafor, ter za vsak izrezek kljičemo detectDominantLight, vrnemo seznam vseh luči ter njihovih stanj
+
+### get_focus_light
+Iz seznama luči z njihovimi stanji si po neki logiki odločanja izberemo semafor, katerega označimo kot "glavni semafor", kar pomeni, da se bo logika avtonomne vožnje sklicovala po njegovem stanju
+
+### get_trafficLights
+Funkcija kliče vse druge funkcije, iz originalne slike kot vhod vrne končen seznam vseh semaforjev, njihovih stanj ter izbran glavni semafor
