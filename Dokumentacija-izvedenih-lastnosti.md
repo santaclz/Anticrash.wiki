@@ -34,7 +34,7 @@
 #### render_detected
    Izris zaznanih semaforjev ter vozil na sliki
 #### render_text
-    Izpis besedila na zaslon na poljubnem mestu (x,y)
+   Izpis besedila na zaslon na poljubnem mestu (x,y)
 #### render_gui
    Izris in izpis uporabniškega vmesnika, da je uporabniku znano trenutno stanje spremenljivk
 #### render
