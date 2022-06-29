@@ -54,10 +54,10 @@
 
 ## detect_drivable
 
-* ### detect_drivable_area
-   Iz slike funkcija zazna vozno površino ter to vrne v formatu numpy.transpose
+* ### def detect_drivable_area(input_img, model)
+   Iz slike funkcija zazna vozno površino ter to vrne v formatu _numpy.transpose_. Funkcija prejme kot vhod sliko (numpy array) ter rezultate, ki jih je vrnila naučena nevronska mreža za cestišče. Funkcija interpretira pridobljene rezultate, da je z njimi lažje delati.
 
-* ### detect_lane_position (trenutno še impementirano direktno v vozlišču)
+* ### def detect_lane_position() (trenutno še ni impementirano)
    Funkcija iz trenutnega stanja zazna, ali je potrebno zaviti levo / desno za ohranjanje vozila v pasu, ter to informacijo vrne
 
 
@@ -66,16 +66,16 @@
 ## detect_vehicles
 
 
-* ### find_items
-   Iz vseh prepoznanih objektov sortira samo vozila, ki pridejo v poštev za simulator.
+* ### def find_items(results, class_list)
+   Iz vseh prepoznanih objektov sortira samo vozila, ki pridejo v poštev za simulator. Funkcija prejme rezultate prepoznavanja nevronske mreže (_results_) ter seznam elementov (_class_list_), katere naj izloči iz vseh rezultatov.
 
-* ### get_vehicles
-   Funkcija pokliče vse druge funkcije, trenutno find_items
+* ### def get_vehicles(results, out_queue)
+   Funkcija pokliče vse druge funkcije, trenutno find_items. Vhodni parameter so rezultati nevrnoske mreže ter izhodna vrsta, v katero naj pošlje svoje rezultate. Rezultati so seznam vozil, izločenih iz rezultatov nevronske mreže.
 
-* ### get_distance_ahead (planirano)
-   Vrne razdaljo avtomobila pred nami
+* ### def get_distance_ahead() (ni še implementirano)
+   Vrne razdaljo avtomobila pred nami.
 
-* ### check_vehicle_ahead (planirano)
+* ### def check_vehicle_ahead() (ni še implementirano)
    Preveri, ali je katero izmed zaznanih vozil dejansko pred nami, v primeru da je, kliče get_distance_ahead
 
 
