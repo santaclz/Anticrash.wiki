@@ -7,43 +7,47 @@
 ## vozlisce
 
 * ### Imports
-   Za delovanje je potrebno, da so naloženi vsi moduli, ki se ob zagonu naložijo
+   Za delovanje je potrebno, da so naloženi vsi moduli, ki se ob zagonu naložijo (ti, ki so priloženi v requirerments.txt)
 
 * ### Globalne spremenljivke
+  - VIEW_WIDTH (pixels)
+  - VIEW_HEIGHT (pixels)
+  - VIEW_FOV (degrees)
+   
    Z spremenljivkami VIEW_WIDTH in VIEW_HEIGHT nastavimo resolucijo odjemalca, VIEW_FOV pa lahko spremenimo, če želimo spremeniti vidno polje kamere.
 
-* ### BasicSynchronousClient
-   zaradi uporabe modula Pygame za vnos tipkovnice ter risanja slik in vmesnikov ter zaradi lažjega pregleda celotne kode je uporabljen razred, v katerem je vse "enkapsulirano" po potrebi
+* ### class BasicSynchronousClient(object)
+   zaradi uporabe modula Pygame za vnos tipkovnice ter risanja slik in vmesnikov ter zaradi lažjega pregleda celotne kode je uporabljen razred, v katerem je vse "enkapsulirano" po potrebi. Kliče se brez vhodnih parametrov, shranjeno v spremenljivko.
 
-   * #### init
-      Definirane pomembne spremenljivke, ki so uporabljene skozi celoten razred
-   * #### camera_blueprint
-      Vrne CARLA blueprint za kamero, preko katere dobivamo sliko.
-   * #### set_synchronous_mode
-      Nastavi način delovanja na sinhroniziran način, kar pomeni, da lahko simulacijo poženemo na manj zmogljivem računalniku ter to posnamemo, posnetek pa predvajamo nazaj pohitren, da vidimo delvanje v realnem času.
-   * #### setup_car
-      Ustvari vozilo, katerega lahko uporabnik ali logika avtonomne vožnje upravlja
-   * #### setup_camera
-      Ustvari kamera, iz katere program dobiva sliko (uporabi globalno spremenljivko za FOV)
-   * #### calculate_speed
-      Izračun hitrosti v vrednost iz Carla.Vector3D
-   * #### control
-      Funkcija, ki krmili vozilo glede na vnos tipkovnice oz. izvaja avtonomno vožnjo glede na parametre, ki so nastavljeni po obdelavi pridobljenih podatkov
-   * #### set_image
-      Sinhrono pridobivanje slike iz kamere simulatorja
-   * #### render_detected
-      Izris zaznanih semaforjev ter vozil na sliki
-   * #### render_text
-      Izpis besedila na zaslon na poljubnem mestu (x,y)
-   * #### render_gui
-      Izris in izpis uporabniškega vmesnika, da je uporabniku znano trenutno stanje spremenljivk
-   * #### render
-      Obdelava slike (klic eksternih funkcij za zaznavanje semaforjev, cestišča ter vozil) ter klicanje pod-funkcij za izris specifičnih reči.
-   * #### game_loop
-      Glavna zanka, preko katere se za vsak "frame" oz. moment simulacije kličejo zgoraj ostale funkcije razreda.
+   * #### def init(self)
+      Definirane pomembne spremenljivke, ki so uporabljene skozi celoten razred. Ne potrebuje vhodnih parametrov ter ne vrača izhodnih parametrov
+   * #### def camera_blueprint(self)
+      Ne zahteva vhodnih parametrov, vrne **CARLA blueprint** za kamero, preko katere dobivamo sliko, ki je resolucije globalnih spremenljivk VIEW_WIDTH in VIEW_HEIGHT z vidnim kotom VIEW_FOV.
+   * #### def set_synchronous_mode(self, synchronous_mode)
+      Nastavi način delovanja na sinhroniziran način (ali pa ga izklopi), kar pomeni, da lahko simulacijo poženemo na manj zmogljivem računalniku ter to posnamemo, posnetek pa predvajamo nazaj pohitren, da vidimo delvanje v realnem času. Vhodni parameter _synchronouse_mode_ je True/False, funkcija pa ne vrača ničesar.
+   * #### def setup_car(self)
+      Ustvari vozilo, katerega lahko uporabnik ali logika avtonomne vožnje upravlja. Ne sprejma vhodnih parametrov in ne vrača ničesar.
+   * #### def setup_camera(self)
+      Uporabi _camera_blueprint_ da ustvari kamero v simulaciji ter jo pozicionira na pravilno mesto avta. Nima vhodnih ali izhodnih parametrov.
+   * #### calcualte_speed(self, car)
+      Prejme objekt avto (_car_), za katerega izračuna hitrost ter jo vrne kot izhodni parameter.
+   * #### def control(self, car)
+      Funkcija, ki krmili vozilo glede na vnos tipkovnice oz. izvaja avtonomno vožnjo glede na parametre, ki so nastavljeni po obdelavi pridobljenih podatkov. Vhodni parameter je avto, ki ga želimo nadzirati. Funkcija vedno vrne boolean _False_, razen, če je bila pritisnjena tipka ESC, v katerem primeru vrne boolean _True_.
+   * #### def set_image(weak_self, img)
+      Sinhrono nastavljanje slike pridobljene iz simulatorja. Funkcija prejme šibko referenco _weak_self_ na razred (ker včasih ne dobimo slike), ter sliko _img_, katero nastavimo kot trenutno sliko. Funkcija ne vrača ničesar.
+   * #### def render_detected(self, display, boxes)
+      Izris zaznanih semaforjev ter vozil na sliki. Funkcija prejme _display_ (trenuten frame) in _boxes_ (seznam semaforjev in vozil). Izriše bounding box vsakega elementa seznama pod pogojem, da ima ta "ugib" dovolj veliko vrjetnost (možno dinamično nastavljati). Funkcija ne vrača ničesar.
+   * #### def render_text(self, display, text, position, color=(255,255,255))
+      Funkcija za izpisovanje besedila na zaslon. Prejme trenutni frame (_display_), besedilo (_text_), koordinate za izpis oblike (x,y) (_position_) ter barvo v rgb (_color_), ki pa je privzeto bela. Funkcija ne vrača ničesar.
+   * #### def render_gui(self, display)
+      Izris in izpis uporabniškega vmesnika, da je uporabniku znano trenutno stanje spremenljivk. Funkcija prejme trenuten zaslon (frame), na katerega nariše GUI. Funkcija ne vrača ničesar.
+   * #### def render(self, display)
+      Obdelava slike (klic eksternih funkcij za zaznavanje semaforjev, cestišča ter vozil) ter klicanje pod-funkcij za izris specifičnih reči. Funkcija sprva pretvori pridobljeno sliko (_display_) v RGB numpy array, nad katerim dalje operira. Z pretvorjenim numpy array se kličeta dva naučena modela, ki sta naložena v VRAM (en za semaforje ter vozila, drugi za cestišče). Nad rezultati modelov se kličejo razne funkcije za obdelavo podakov ter nastavljanje parametrov za avtonomno vožnjo / risanje. Funkcija ne vrača ničesar.
+   * #### def game_loop(self):
+      Funkcija, ki nastavi začetno okolje ter začne izvajanje simulacije. Ne prejme vhodnih spremenljivk ter ne vrača ničesar. Sprva se definirajo fonti, odjemalec za povezavo na server (simulator), razne nastavitve simulacije (npr vreme) ter model avta ter kamera. Nato se izvaja simulacija v neskončni zanki, katere izhodni pogoj je, da uporabnik pritisne tipko ESC. Ob izhodu iz zanke se počistijo ustvarjeni modeli / senzorji.
 
-* ### main
-   Vstopna funkcija, preko katere se požene celoten program
+* ### def main()
+   Vstopna funkcija, preko katere se požene celoten program. Ni vhodnih ali izhodnih parametrov.
 
 
 
