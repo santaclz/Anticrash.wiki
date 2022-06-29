@@ -82,20 +82,25 @@
 
 ## detect_trafficLights
 
-* ### detectDominantLight
-   Na vhodni sliki (obrez semaforja) se naredi histogram, funkcija pa na podlagi tega vrne zaznano barvo semaforja v obliki RGB
+* ### def detectDominantLight(image)
+   Na vhodni sliki (obrez semaforja) se naredi histogram, funkcija pa na podlagi tega vrne zaznano barvo semaforja v obliki RGB. Vhodni parameter je rgb slika _image_, izhodni pa bara v formatu RGB (x,y,z).
 
-* ### extractTrafficLights
-   Iz seznama razpoznanih objektov prednaučenega modela izvlečemo samo semaforje ter jih shranimo v bolj človeku prijazen format za nadalnjo obdelavo.
+* ### def extractTrafficLights(results)
+   Iz seznama razpoznanih objektov prednaučenega modela izvlečemo samo semaforje ter jih shranimo v bolj človeku prijazen format za nadalnjo obdelavo. Vhodni podatek _results_ je rezultat zaznavanja nevrnoske mreže, izhodni pa Python seznam (List). 
 
-* ### getTrafficLightStates
-   Za vsak zaznan semafor iz originalne slike izrežemo samo tisti del, na katerem je ta semafor, ter za vsak izrezek kljičemo detectDominantLight, vrnemo seznam vseh luči ter njihovih stanj
+* ### def getTrafficLightStates(trafficLights, image)
+   Za vsak zaznan semafor iz originalne slike se izreže samo tisti del, na katerem je ta semafor, ter za vsak izrezek klicana funkcija detectDominantLight, vrnjen seznam vseh luči ter njihovih stanj. Vhodni parameter je celotna slika oblike numpy array (_image_) ter seznam vseh semaforjev (_trrafficLights_). Izhodni parameter je dopolnjen seznam _trafficLightStates_, ki vsebuje prepoznane barve za vsak prepoznan semafor. Barvse so sledeče:
 
-* ### get_focus_light
-   Iz seznama luči z njihovimi stanji si po neki logiki odločanja izberemo semafor, katerega označimo kot "glavni semafor", kar pomeni, da se bo logika avtonomne vožnje sklicovala po njegovem stanju
+* ### def get_focus_light(img_x, lights)
+   Iz seznama luči z njihovimi stanji je po neki logiki odločanja izbran semafor, označen kot "glavni semafor", kar pomeni, da se bo logika avtonomne vožnje sklicovala po njegovem stanju. Vhodni parameter je seznam semaforjev z njihovimi prepoznanimi stanji, izhodni parameter pa enak seznam, kjer je glavni semafor označen z posebnim stanjem. V izhodnem seznamu so tudi izločeni semaforji glede na pogoje funkcije (npr pozicija ali verjetnost).
 
-* ### get_trafficLights
-   Funkcija kliče vse druge funkcije, iz originalne slike kot vhod vrne končen seznam vseh semaforjev, njihovih stanj ter izbran glavni semafor.
+* ### def get_trafficlights(img, recognized, out_queue)
+   Funkcija kliče vse druge funkcije, iz originalne slike kot vhod vrne končen seznam vseh semaforjev, njihovih stanj ter izbran glavni semafor. Vhodni parametri so bgr numpy array slika _img_, rezultati nevronske mrerže _recognized_ ter izhodna vrsta _out_queue_, v funkcija vrne svoj izhodni parameter, seznam semaforjev ter njihovih stanj. Tipi semaforjev so sledeča:
+
+      RED - navaden rdeč semafor
+      GREEN - navaden zelen semafor
+      BLUE - semafor, za katerega ne vemo trenutnega stanja
+      VIOLET - glavni semafor
 
 
 
